@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>DB Loading</title>
+<style>
+  :root { --bg:#ffffff; }
+  html, body {
+    height: 100%;
+    margin: 0;
+    background: var(--bg);
+  }
+  body {
+    min-height: 100vh;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    touch-action: none;
+    overscroll-behavior: none;
+  }
+  .logo {
+    width: min(160px, 48vw);
+    height: auto;
+    pointer-events: none;
+  }
+  .spinner {
+    position: relative;
+    width: 28px; height: 28px;
+    pointer-events: none;
+  }
+  .spinner div {
+    position:absolute; left:50%; top:50%;
+    width: 3px; height: 28px; margin:-14px 0 0 -1.5px;
+    transform-origin: 1.5px 14px;
+    border-radius: 2px;
+    background: #999;
+    opacity: 0.1;
+    animation: fade 1s linear infinite;
+  }
+  .spinner div:nth-child(1)  { transform: rotate(0deg);   animation-delay: -0.9167s; }
+  .spinner div:nth-child(2)  { transform: rotate(30deg);  animation-delay: -0.8333s; }
+  .spinner div:nth-child(3)  { transform: rotate(60deg);  animation-delay: -0.7500s; }
+  .spinner div:nth-child(4)  { transform: rotate(90deg);  animation-delay: -0.6667s; }
+  .spinner div:nth-child(5)  { transform: rotate(120deg); animation-delay: -0.5833s; }
+  .spinner div:nth-child(6)  { transform: rotate(150deg); animation-delay: -0.5000s; }
+  .spinner div:nth-child(7)  { transform: rotate(180deg); animation-delay: -0.4167s; }
+  .spinner div:nth-child(8)  { transform: rotate(210deg); animation-delay: -0.3333s; }
+  .spinner div:nth-child(9)  { transform: rotate(240deg); animation-delay: -0.2500s; }
+  .spinner div:nth-child(10) { transform: rotate(270deg); animation-delay: -0.1667s; }
+  .spinner div:nth-child(11) { transform: rotate(300deg); animation-delay: -0.0833s; }
+  .spinner div:nth-child(12) { transform: rotate(330deg); animation-delay: 0s; }
+  @keyframes fade { 0% { opacity: 1; } 100% { opacity: 0.1; } }
+  @media (prefers-reduced-motion: reduce) { .spinner div { animation:none; opacity:.6; } }
+</style>
+</head>
+<body>
+  <!-- Use the logo image instead of SVG -->
+  <img src="apple-touch-icon.png" class="logo" alt="DB Logo">
+
+  <div class="spinner" aria-hidden="true">
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+  </div>
+
+  <script>
+    const block = e => e.preventDefault();
+    document.addEventListener('gesturestart', block);
+    document.addEventListener('dblclick', block);
+    document.addEventListener('contextmenu', block);
+    document.addEventListener('touchstart', block, { passive:false });
+    document.addEventListener('touchmove',  block, { passive:false });
+  </script>
+</body>
+</html>
